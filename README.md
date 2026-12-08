@@ -1,16 +1,9 @@
 # LIP-READ: Automated Lip Reading System
 
 A deep learning system that reads lip movements from a video and converts them into text.
-Built by a team of three as a college project.
-
-## Team
-| Member | Module |
-|---|---|
-| Jiya | Module 1: dataset handling and preprocessing tools |
-| Param | Module 2: model, training, testing, prediction, live mode, Flask backend |
-| Kanishka | Module 3: frontend and documentation |
 
 ## How it works
+
 1. The user uploads a video (or records one with the webcam) on the web page, replays it, and presses **Analyze Clip**.
 2. The page sends the clip to the Flask API (`POST /predict`).
 3. The backend finds the face with MediaPipe and crops the mouth region.
@@ -30,7 +23,7 @@ LIP-READ/
 ├── Frontend/
 │   ├── index.html, script.js, style.css     Home page: upload / live camera, replay before analyzing, My Clips
 │   └── result.html, result.js, result.css   Result page: text, replay, translation
-├── backend/                             Module 2: model and Flask API
+├── backend/                             model and Flask API
 │   ├── model.py            3D CNN + BiGRU model
 │   ├── preprocess.py       mouth cropping, text encoding and decoding
 │   ├── train.py            training and fine-tuning
@@ -46,11 +39,8 @@ LIP-READ/
 │   ├── intro_sentences.txt      200 lines of the intro demo, to read while recording
 │   ├── intro_phrases.txt        the four intro lines used for phrase matching
 │   └── requirements.txt
-├── Data/, images/
-├── preprocessing.py, dataset_management.py,
-│   run_module1.py, requirements_module1.txt   Module 1 tools
-├── README_MODULE1.md                    Module 1 notes
-└── README.md
+├── images/
+├── README.md
 ```
 The dataset and the trained weights (`backend/lipreader.pt`) are not stored in the repository.
 
@@ -72,7 +62,7 @@ https://drive.google.com/drive/folders/1aPLSmtz40TrsKjDb_vGietJCMEFuDZiW?usp=sha
 To make your own: train on Kaggle (see below), open the notebook's Output tab, download `lipreader.pt` with the download icon (the browser may save it as `lipreader.zip`; it is already the model, so just copy it to `backend/lipreader.pt`).
 
 ## Dataset
-We use the GRID corpus from Kaggle (about 14 GB). It is too large for GitHub, so each person downloads it separately. Videos are grouped by speaker (`data/s1_processed/*.mpg`), with labels in `data/s1_processed/align/*.align`.
+We use the GRID corpus from Kaggle (about 14 GB). It is too large for GitHub, so you download it separately. Videos are grouped by speaker (`data/s1_processed/*.mpg`), with labels in `data/s1_processed/align/*.align`.
 
 Convert it to the format the training code reads:
 ```
@@ -151,16 +141,7 @@ Test clips come from speakers that were also used in training.
 
 CER = character error rate, WER = word error rate (lower is better). Most errors are single letters that look alike on the lips.
 
-**Fine-tuned on our own clips (intro demo).** After fine-tuning on our own webcam clips and four intro lines, the raw model output on 80 held-out intro clips had CER 40.19% and WER 78.89%. Most words are close but have one or two wrong letters, so WER is high. With phrase matching (`--phrases intro_phrases.txt`) the output is matched to the nearest known line. This is a closed-set demo of the pipeline on a custom vocabulary, not free-speech reading.
-
-## Module 1 tools (Jiya)
-```
-pip install -r requirements_module1.txt
-python run_module1.py preprocess video.mp4 --output processed/video_frames.npy
-python run_module1.py manifest path/to/dataset
-python run_module1.py inventory path/to/dataset
-```
-See `README_MODULE1.md` for details.
+**Fine-tuned on custom clips.** After fine-tuning on webcam clips and four intro lines, the raw model output on held-out intro clips had CER 40.19% and WER 78.89%. Most words are close but have one or two wrong letters, so WER is high. With phrase matching (`--phrases intro_phrases.txt`) the output is matched to the nearest known line. This is a closed-set demo of the pipeline on a custom vocabulary, not free-speech reading.
 
 ## Limitations
 - The model learned the fixed sentence pattern and small vocabulary of GRID, plus the four intro lines. It cannot read free speech. Open-vocabulary reading needs a large pretrained model.
@@ -179,4 +160,4 @@ See `README_MODULE1.md` for details.
 
 ## Status
 - Backend, API, live mode and frontend are complete and connected.
-- The model is trained on GRID (17 speakers) and fine-tuned on our own clips, with the results above.
+- The model is trained on GRID (17 speakers) and fine-tuned on custom clips, with the results above.

@@ -1,7 +1,7 @@
 // Address of the Flask backend (backend/app.py). Change it if the API runs elsewhere.
 const API_URL='http://127.0.0.1:5000/predict';
 
-let stream, recorder, chunks=[], lipData=[], faceMesh, camera;
+let stream, recorder, chunks=[], lipData=[], faceMesh, camera ;
 let isRecording=false, isUploadMode=false, uploadedFile=null, uploadedDuration='', previewUrl=null;
 
 const vid=document.getElementById('previewVideo');
